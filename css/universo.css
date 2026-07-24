@@ -1,0 +1,43 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+    font-family:'Georgia',serif;
+}
+
+#container{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+}
+
+.mensaje{
+    position:absolute;
+    bottom:60px;
+    width:100%;
+    text-align:center;
+    z-index:10;
+    color:white;
+    text-shadow:0 0 20px #ff4da6;
+}
+
+.mensaje h1{
+    font-size:3rem;
+    color:#ff8fc4;
+    margin-bottom:15px;
+}
+
+.mensaje p{
+    font-size:1.2rem;
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+    color:#ffe6f2;
+}

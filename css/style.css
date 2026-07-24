@@ -1,0 +1,119 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:#05010c;
+    overflow:hidden;
+    font-family:'Cormorant Garamond',serif;
+    color:white;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+}
+
+.heart{
+    font-size:50px;
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+}
+
+h1{
+    font-size:4rem;
+    color:#ffd1dc;
+    margin-bottom:15px;
+}
+
+.line{
+    width:250px;
+    height:2px;
+    background:#ff69b4;
+    margin-bottom:50px;
+}
+
+.cards{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    width:300px;
+    padding:30px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,105,180,.2);
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(255,105,180,.5);
+}
+
+.active{
+    border:2px solid #ff69b4;
+    box-shadow:0 0 40px rgba(255,105,180,.7);
+}
+
+.icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.card p{
+    margin-bottom:25px;
+    font-size:1.1rem;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d94;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.footer{
+    margin-top:40px;
+    color:#ffb6c1;
+}
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(white 1px, transparent 1px);
+    background-size:50px 50px;
+    opacity:.3;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.2);
+    }
+}

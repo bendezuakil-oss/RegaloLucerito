@@ -1,0 +1,186 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+    overflow-x:hidden;
+
+    background:
+    radial-gradient(circle at top,#ff8fc4,#140714 70%);
+
+    font-family:'Cormorant Garamond',serif;
+}
+
+.contenedor{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    z-index:2;
+}
+
+.pergamino{
+
+    width:90%;
+    max-width:950px;
+
+    background:
+    linear-gradient(
+    180deg,
+    #fff8e8,
+    #f7ecd3
+    );
+
+    border-radius:20px;
+
+    padding:60px;
+
+    box-shadow:
+    0 0 60px rgba(255,105,180,.4),
+    0 0 100px rgba(0,0,0,.4);
+
+    animation:aparecer 1.5s ease;
+
+    position:relative;
+}
+
+.pergamino::before{
+
+    content:"❤️";
+
+    position:absolute;
+
+    top:25px;
+    right:35px;
+
+    font-size:40px;
+
+    opacity:.25;
+}
+
+h1{
+
+    text-align:center;
+
+    font-size:4rem;
+
+    color:#d63384;
+
+    font-family:'Dancing Script',cursive;
+
+    margin-bottom:15px;
+}
+
+.linea{
+
+    width:200px;
+    height:2px;
+
+    background:#ff69b4;
+
+    margin:0 auto 40px auto;
+}
+
+.carta{
+
+    color:#4b2d2d;
+
+    font-size:1.4rem;
+
+    line-height:2;
+}
+
+.carta p{
+
+    margin-bottom:25px;
+
+    text-align:justify;
+}
+
+.firma{
+
+    text-align:right !important;
+
+    margin-top:50px;
+
+    color:#c2185b;
+
+    font-weight:bold;
+
+    font-size:1.5rem;
+}
+
+@keyframes aparecer{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Corazones flotando */
+
+.corazones{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.corazones::before,
+.corazones::after{
+
+    content:"❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+
+    position:absolute;
+
+    width:100%;
+
+    font-size:30px;
+
+    opacity:.12;
+
+    animation:flotar 25s linear infinite;
+}
+
+.corazones::after{
+
+    animation-delay:12s;
+}
+
+@keyframes flotar{
+
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-150vh);
+    }
+}
+
+@media(max-width:768px){
+
+    .pergamino{
+        padding:35px;
+    }
+
+    h1{
+        font-size:2.8rem;
+    }
+
+    .carta{
+        font-size:1.15rem;
+    }
+}

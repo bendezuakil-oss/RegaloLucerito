@@ -1,0 +1,558 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:
+    linear-gradient(
+    to bottom,
+    #fdf6e7,
+    #f6e8cf
+    );
+
+    font-family:'Patrick Hand',cursive;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+}
+
+.contenedor{
+
+    max-width:1400px;
+
+    margin:auto;
+
+    padding:30px;
+}
+
+/* HERO */
+
+.hero{
+
+    background:#fff8ea;
+
+    border-radius:30px;
+
+    padding:60px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+    position:relative;
+
+    margin-bottom:60px;
+}
+
+.hero h1{
+
+    font-size:4rem;
+
+    color:#d84d4d;
+
+    margin-bottom:20px;
+}
+
+.hero p{
+
+    font-size:1.8rem;
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+}
+
+#btnComenzar{
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#e04e4e;
+
+    color:white;
+
+    font-size:1.4rem;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+#btnComenzar:hover{
+
+    transform:scale(1.05);
+}
+
+/* IMAGENES */
+
+.snoopy-top{
+    position:absolute;
+
+    left:20px;
+
+    top:20px;
+
+    width:180px;
+
+    z-index:2;
+}
+
+.woodstock{
+
+    position:absolute;
+
+    right:80px;
+
+    top:100px;
+
+    width:90px;
+
+    animation:volar 5s infinite ease-in-out;
+}
+
+.snoopy-bottom{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:10px;
+
+    width:180px;
+
+    z-index:5;
+}
+
+/* TITULO PISTAS */
+
+#zonaPistas{
+
+    display:none;
+
+    text-align:center;
+}
+
+#zonaPistas h2{
+
+    font-size:3rem;
+
+    color:#d84d4d;
+
+    margin-bottom:40px;
+}
+
+/* SOBRES */
+
+.pistas{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+}
+
+.sobre{
+
+    width:180px;
+
+    height:140px;
+
+    background:#fff3dc;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    position:relative;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.sobre:hover{
+
+    transform:
+    translateY(-12px)
+    rotate(-3deg);
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.18);
+}
+
+.sobre::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+
+    height:70px;
+
+    background:#f3dfbd;
+
+    top:0;
+
+    left:0;
+
+    clip-path:polygon(
+    0 0,
+    100% 0,
+    50% 100%
+    );
+}
+
+.sobre span{
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:60px;
+
+    height:60px;
+
+    background:#e04e4e;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:1.8rem;
+
+    font-weight:bold;
+}
+
+.bloqueado{
+
+    opacity:.35;
+
+    pointer-events:none;
+}
+
+/* HUELLAS */
+
+.huellas{
+
+    font-size:2rem;
+
+    margin-top:30px;
+
+    letter-spacing:20px;
+}
+
+/* MODAL */
+
+#modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.5);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    z-index:100;
+}
+
+.carta{
+
+    background:white;
+
+    width:700px;
+
+    max-width:90%;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+
+    text-align:center;
+
+    animation:subir .4s;
+}
+
+.carta h3{
+
+    font-size:2.5rem;
+
+    margin-bottom:20px;
+}
+
+.carta p{
+
+    font-size:1.7rem;
+
+    line-height:1.8;
+}
+
+#continuar{
+
+    margin-top:25px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#e04e4e;
+
+    color:white;
+
+    font-size:1.2rem;
+
+    cursor:pointer;
+}
+
+@keyframes subir{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}
+
+@keyframes volar{
+
+    0%{
+        transform:translateX(0);
+    }
+
+    50%{
+        transform:translateX(-70px)
+        translateY(-15px);
+    }
+
+    100%{
+        transform:translateX(0);
+    }
+}
+
+@media(max-width:900px){
+
+    .hero{
+
+        padding:40px 20px;
+    }
+
+    .hero h1{
+
+        font-size:2.5rem;
+    }
+
+    .hero p{
+
+        font-size:1.3rem;
+    }
+
+    .snoopy-top{
+
+        width:150px;
+    }
+
+    .snoopy-bottom{
+
+        width:120px;
+    }
+}
+.dedicatoria{
+
+    font-size:1.5rem;
+
+    color:#d84d4d;
+
+    margin-top:10px;
+
+    margin-bottom:20px;
+}
+.corazonSobre{
+
+    position:absolute;
+
+    top:18px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:2rem;
+
+    animation:latido 1.5s infinite;
+}
+@keyframes latido{
+
+    0%{
+        transform:
+        translateX(-50%)
+        scale(1);
+    }
+
+    50%{
+        transform:
+        translateX(-50%)
+        scale(1.15);
+    }
+
+    100%{
+        transform:
+        translateX(-50%)
+        scale(1);
+    }
+}
+.hero{
+
+    border:3px dashed
+    rgba(216,77,77,.25);
+}
+/* SOBRE REAL */
+
+.sobre{
+
+    overflow:visible;
+
+    position:relative;
+}
+
+/* TAPA */
+
+.tapa{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:70px;
+
+    background:#f3dfbd;
+
+    clip-path:polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transition:.8s;
+
+    transform-origin:top;
+}
+
+/* CARTA */
+
+.cartaOculta{
+
+    position:absolute;
+
+    left:50%;
+
+    top:20px;
+
+    transform:
+    translateX(-50%)
+    translateY(70px);
+
+    width:280px;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.15);
+
+    opacity:0;
+
+    transition:.8s;
+
+    z-index:20;
+
+    text-align:center;
+}
+
+.cartaOculta h3{
+
+    color:#d84d4d;
+
+    margin-bottom:10px;
+}
+
+.cartaOculta p{
+
+    line-height:1.7;
+
+    font-size:1rem;
+}
+
+/* SOBRE ABIERTO */
+
+.sobre.abierto .tapa{
+
+    transform:
+    rotateX(180deg);
+}
+
+.sobre.abierto .cartaOculta{
+
+    opacity:1;
+
+    transform:
+    translateX(-50%)
+    translateY(-180px);
+}
+
+.btnCarta{
+
+    margin-top:15px;
+
+    padding:10px 20px;
+
+    border:none;
+
+    border-radius:25px;
+
+    background:#e04e4e;
+
+    color:white;
+
+    cursor:pointer;
+}
